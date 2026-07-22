@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Brute Force Detection{% endblock %}
+
+{% block content %}
+<section class="max-w-[1400px] mx-auto px-4 sm:px-6 py-10">
+
+  {% if not analysis %}
+    <div class="panel p-12 text-center max-w-lg mx-auto mt-10">
+      <i data-lucide="swords" class="w-10 h-10 mx-auto mb-4" style="color:var(--cyan)"></i>
+      <h2 class="font-display font-600 text-[18px] mb-2">No brute-force data yet</h2>
+      <p class="text-secondary text-[14px] mb-6">Run an analysis to detect brute-force campaigns.</p>
+      <a href="{{ url_for('upload_page') }}" class="btn btn-primary text-[13.5px]"><i data-lucide="upload" class="w-4 h-4"></i> Upload Log File</a>
+    </div>
+  {% else %}
+
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-6 fade-in">
+    <div>
+      <p class="font-mono text-[12px] tracking-widest text-secondary mb-1">DETECTION ENGINE</p>
+      <h1 class="font-display font-700 text-[1.9rem]">Brute Force Attacks</h1>
+      <p class="text-secondary text-[14px] mt-1">{{ analysis.bruteforce_count }} campaigns detected via sliding time-window analysis</p>
+    </div>
+    <a href="{{ url_for('download_report', report_key='bruteforce_csv') }}" class="btn btn-ghost text-[13px]">
+      <i data-lucide="download" class="w-4 h-4"></i> Export CSV
+    </a>
+  </div>
+
+  <div class="panel p-5 fade-in">
+    <div class="flex flex-wrap items-center gap-3 mb-5">
+      <div class="relative flex-1 min-w-[200px]">
+        <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted"></i>
+        <input id="searchBox" type="search" placeholder="Search IP address…" class="w-full pl-9">
+      </div>
+      <select id="severityFilter">
+        <option value="">All Severities</option>
+        <option value="CRITICAL">Critical</option>
+        <option value="HIGH">High</option>
+        <option value="MEDIUM">Medium</option>
+      </select>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="data-table" id="bfTable">
+        <thead>
+          <tr>
+            <th data-key="ip">IP Address <i data-lucide="arrow-up-down" class="w-3 h-3 inline"></i></th>
+            <th data-key="attempts">Attempts <i data-lucide="arrow-up-down" class="w-3 h-3 inline"></i></th>
+            <th data-key="start">Start Time <i data-lucide="arrow-up-down" class="w-3 h-3 inline"></i></th>
+            <th data-key="end">End Time <i data-lucide="arrow-up-down" class="w-3 h-3 inline"></i></th>
+            <th data-key="severity">Severity <i data-lucide="arrow-up-down" class="w-3 h-3 inline"></i></th>
+          </tr>
+        </thead>
+        <tbody id="bfBody"></tbody>
+      </table>
+      <p id="emptyState" class="hidden text-center text-muted py-8 text-[13.5px]">No matching attacks found.</p>
+    </div>
+  </div>
+
+  <script type="application/json" id="bfData">{{ analysis.bruteforce_attacks | default([]) | tojson }}</script>
+
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% if analysis %}
+<script>
+const data = JSON.parse(document.getElementById('bfData').textContent);
+let sortKey = 'attempts', sortDir = -1;
+
+const tbody = document.getElementById('bfBody');
+const searchBox = document.getElementById('searchBox');
+const severityFilter = document.getElementById('severityFilter');
+const emptyState = document.getElementById('emptyState');
+
+function severityBadge(sev) {
+  const map = { CRITICAL: 'badge-critical', HIGH: 'badge-high', MEDIUM: 'badge-medium' };
+  return `<span class="badge ${map[sev] || 'badge-low'}">${sev}</span>`;
+}
+
+function render() {
+  const q = searchBox.value.trim().toLowerCase();
+  const sev = severityFilter.value;
+
+  let rows = data.filter(r =>
+    (!q || r.ip.toLowerCase().includes(q)) &&
+    (!sev || r.severity === sev)
+  );
+
+  rows.sort((a, b) => {
+    let av = a[sortKey], bv = b[sortKey];
+    if (typeof av === 'string') { av = av.toLowerCase(); bv = bv.toLowerCase(); }
+    if (av < bv) return -1 * sortDir;
+    if (av > bv) return 1 * sortDir;
+    return 0;
+  });
+
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td>${r.ip}</td>
+      <td>${r.attempts}</td>
+      <td>${r.start}</td>
+      <td>${r.end}</td>
+      <td>${severityBadge(r.severity)}</td>
+    </tr>
+  `).join('');
+
+  emptyState.classList.toggle('hidden', rows.length !== 0);
+}
+
+document.querySelectorAll('#bfTable thead th').forEach(th => {
+  th.addEventListener('click', () => {
+    const key = th.getAttribute('data-key');
+    if (sortKey === key) sortDir *= -1; else { sortKey = key; sortDir = 1; }
+    render();
+  });
+});
+
+searchBox.addEventListener('input', render);
+severityFilter.addEventListener('change', render);
+render();
+</script>
+{% endif %}
+{% endblock %}

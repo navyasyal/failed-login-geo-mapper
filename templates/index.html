@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- ============================= HERO ============================= -->
+<section class="relative overflow-hidden border-b divider-hair">
+  <div class="grid-field"></div>
+  <div class="scanline"></div>
+
+  <div class="relative max-w-[1400px] mx-auto px-4 sm:px-6 pt-16 pb-20 lg:pt-24 lg:pb-28">
+    <div class="max-w-3xl reveal in">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-6" style="background:rgba(34,211,238,0.08); border:1px solid var(--border-mid);">
+        <span class="pulse-dot"></span>
+        <span class="font-mono text-[11px] tracking-widest text-cyan-300" style="color:var(--cyan)">SSH THREAT INTELLIGENCE TOOLKIT</span>
+      </div>
+
+      <h1 class="font-display font-700 text-[2.6rem] sm:text-[3.4rem] leading-[1.05] mb-6">
+        See exactly who's<br>
+        <span class="glow-cyan">knocking on your server.</span>
+      </h1>
+
+      <p class="text-secondary text-[17px] leading-relaxed mb-9 max-w-xl">
+        Failed Login Geo-Mapper parses raw SSH auth logs, geolocates every attacker,
+        scores brute-force campaigns, and maps the whole thing to MITRE ATT&amp;CK —
+        so you can see a credential-stuffing wave forming before it becomes a breach.
+      </p>
+
+      <div class="flex flex-wrap gap-3">
+        <a href="{{ url_for('upload_page') }}" class="btn btn-primary text-[14px]">
+          <i data-lucide="upload" class="w-4 h-4"></i> Upload Log File
+        </a>
+        <a href="{{ url_for('dashboard_page') }}" class="btn btn-outline text-[14px]">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Analyze Logs
+        </a>
+      </div>
+
+      {% if analysis %}
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[13px] text-secondary">
+        <span><span class="glow-cyan font-600">{{ analysis.total_attempts }}</span> attempts analyzed</span>
+        <span><span class="glow-amber font-600">{{ analysis.high_risk_count }}</span> high-risk IPs</span>
+        <span><span class="badge badge-{{ analysis.threat_level|lower }}">{{ analysis.threat_level }}</span></span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FEATURES ============================= -->
+<section class="max-w-[1400px] mx-auto px-4 sm:px-6 py-20">
+  <div class="mb-12 reveal">
+    <p class="font-mono text-[12px] tracking-widest text-secondary mb-2">CAPABILITIES</p>
+    <h2 class="font-display font-700 text-[2rem]">One pipeline, full attacker picture.</h2>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {% set features = [
+      ("scan-search", "SSH Log Parsing", "Streams raw auth logs and extracts every failed-password event with timestamp, username, and source IP."),
+      ("map-pin", "GeoIP Attribution", "Resolves each attacker IP to a country, city, and coordinate pair for mapping and country-level analysis."),
+      ("gauge", "Threat Scoring", "Rolls up attempt volume per IP into a LOW → CRITICAL threat level for the whole log window."),
+      ("shield-alert", "Brute-Force Detection", "Sliding time-window algorithm flags IPs exceeding an attempt threshold within minutes, not just totals."),
+      ("crosshair", "MITRE ATT&CK Mapping", "Classifies detected campaigns against T1110 Brute Force and its sub-techniques automatically."),
+      ("globe", "Interactive World Map", "Every attacker plotted on a live, zoomable Folium map with per-marker IP and location detail."),
+      ("bar-chart-3", "Attack Charts", "Top attacker and country-distribution charts generated automatically for every run."),
+      ("file-text", "PDF & CSV Reports", "One-click exports: full PDF incident report, and CSVs for IPs, countries, and brute-force events."),
+      ("table-properties", "SOC-Style Dashboard", "A live console view of attempts, risk, countries, and brute-force activity — built for a security analyst's workflow."),
+    ] %}
+    {% for icon, title, desc in features %}
+    <div class="stat-card reveal">
+      <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background:rgba(34,211,238,0.10); border:1px solid var(--border-mid); color:var(--cyan);">
+        <i data-lucide="{{ icon }}" class="w-5 h-5"></i>
+      </div>
+      <h3 class="font-display font-600 text-[16px] mb-1.5">{{ title }}</h3>
+      <p class="text-secondary text-[13.5px] leading-relaxed">{{ desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ============================= ARCHITECTURE ============================= -->
+<section class="border-t divider-hair" style="background:var(--bg-base);">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-20">
+    <div class="mb-12 reveal">
+      <p class="font-mono text-[12px] tracking-widest text-secondary mb-2">PIPELINE</p>
+      <h2 class="font-display font-700 text-[2rem]">How a log file becomes a threat report.</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+      {% set stages = [
+        ("upload", "1. Ingest", "SSH log file uploaded and streamed line by line by parser.py."),
+        ("search", "2. Extract & Enrich", "Failed events extracted; each IP resolved via geo_lookup.py to country/city/coordinates."),
+        ("shield-alert", "3. Detect & Score", "analyzer.py and bruteforce_detector.py compute risk level and flag brute-force windows."),
+        ("layout-dashboard", "4. Visualize & Report", "visualization.py, charts.py, dashboard.py and pdf_report.py render the map, charts, and exports."),
+      ] %}
+      {% for icon, title, desc in stages %}
+      <div class="panel p-5 reveal">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background:rgba(59,130,246,0.10); border:1px solid var(--border-mid); color:var(--blue);">
+            <i data-lucide="{{ icon }}" class="w-4 h-4"></i>
+          </div>
+          <h3 class="font-display font-600 text-[14.5px]">{{ title }}</h3>
+        </div>
+        <p class="text-secondary text-[13px] leading-relaxed">{{ desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============================= TECH STACK ============================= -->
+<section class="max-w-[1400px] mx-auto px-4 sm:px-6 py-20">
+  <div class="mb-10 reveal">
+    <p class="font-mono text-[12px] tracking-widest text-secondary mb-2">TECHNOLOGY</p>
+    <h2 class="font-display font-700 text-[2rem]">Built with a straightforward stack.</h2>
+  </div>
+
+  <div class="flex flex-wrap gap-3 reveal">
+    {% for t in ["Python", "Flask", "Folium", "Matplotlib", "ReportLab", "Tailwind CSS", "Chart.js", "Vanilla JS", "GeoIP (ip-api.com)"] %}
+    <span class="px-4 py-2 rounded-lg font-mono text-[13px] text-secondary" style="background:var(--bg-panel); border:1px solid var(--border-hair);">{{ t }}</span>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ============================= CTA ============================= -->
+<section class="border-t divider-hair">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-16 text-center reveal">
+    <h2 class="font-display font-700 text-[1.9rem] mb-3">Ready to see who's been knocking?</h2>
+    <p class="text-secondary mb-7">Upload an SSH auth log and get a full threat report in seconds.</p>
+    <a href="{{ url_for('upload_page') }}" class="btn btn-primary text-[14px]">
+      <i data-lucide="upload" class="w-4 h-4"></i> Upload Log File
+    </a>
+  </div>
+</section>
+
+{% endblock %}

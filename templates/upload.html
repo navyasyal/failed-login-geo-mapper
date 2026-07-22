@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block title %}Upload{% endblock %}
+
+{% block content %}
+<section class="max-w-[900px] mx-auto px-4 sm:px-6 py-14">
+
+  <div class="mb-10 reveal in">
+    <p class="font-mono text-[12px] tracking-widest text-secondary mb-2">STEP 1 OF 2</p>
+    <h1 class="font-display font-700 text-[2rem] mb-2">Upload SSH Auth Log</h1>
+    <p class="text-secondary text-[15px]">Accepts <code class="font-mono text-cyan-300" style="color:var(--cyan)">.txt</code> or <code class="font-mono" style="color:var(--cyan)">.log</code> files — standard <code class="font-mono" style="color:var(--cyan)">/var/log/auth.log</code> format works out of the box.</p>
+  </div>
+
+  <form id="uploadForm" class="reveal in">
+    <div id="dropzone" class="dropzone p-10 sm:p-14 text-center cursor-pointer">
+      <input type="file" id="fileInput" name="logfiles" accept=".txt,.log" multiple class="hidden">
+      <div class="flex flex-col items-center gap-4">
+        <div class="w-16 h-16 rounded-xl flex items-center justify-center" style="background:rgba(34,211,238,0.08); border:1px solid var(--border-mid); color:var(--cyan);">
+          <i data-lucide="upload-cloud" class="w-7 h-7"></i>
+        </div>
+        <div>
+          <p class="font-display font-600 text-[16px] mb-1">Drag &amp; drop your log file here</p>
+          <p class="text-muted text-[13px]">or click to browse — multiple files supported</p>
+        </div>
+        <span class="btn btn-outline text-[13px] mt-1" id="browseBtn">Choose File</span>
+      </div>
+    </div>
+
+    <div id="fileList" class="mt-4 space-y-2 hidden"></div>
+
+    <div class="flex items-center gap-3 my-7">
+      <div class="h-px flex-1" style="background:var(--border-hair)"></div>
+      <span class="font-mono text-[11px] text-muted">OR</span>
+      <div class="h-px flex-1" style="background:var(--border-hair)"></div>
+    </div>
+
+    <button type="button" id="sampleBtn" class="w-full panel p-4 flex items-center justify-between text-left hover:border-cyan-500 transition" style="border-color:var(--border-hair)">
+      <span class="flex items-center gap-3">
+        <i data-lucide="flask-conical" class="w-5 h-5" style="color:var(--cyan)"></i>
+        <span>
+          <span class="block font-display font-600 text-[14.5px]">Use sample log data</span>
+          <span class="block text-muted text-[12.5px] font-mono">ssh_logs.txt &amp; demo_logs.txt — no upload needed</span>
+        </span>
+      </span>
+      <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+    </button>
+
+    <div id="progressWrap" class="hidden mt-8">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-mono text-[12.5px] text-secondary" id="progressLabel">Uploading…</span>
+        <span class="font-mono text-[12.5px] glow-cyan" id="progressPct">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div id="errorBox" class="hidden mt-5 panel p-4 flex items-start gap-3" style="border-color:rgba(239,68,68,0.35)">
+      <i data-lucide="alert-octagon" class="w-4 h-4 mt-0.5 shrink-0" style="color:var(--red-strong)"></i>
+      <span class="text-[13.5px] text-secondary" id="errorText"></span>
+    </div>
+
+    <div class="mt-8 flex justify-end">
+      <button type="submit" id="analyzeBtn" class="btn btn-primary text-[14px]" disabled>
+        <i data-lucide="zap" class="w-4 h-4"></i> Analyze Logs
+      </button>
+    </div>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+const browseBtn = document.getElementById('browseBtn');
+const fileList = document.getElementById('fileList');
+const analyzeBtn = document.getElementById('analyzeBtn');
+const sampleBtn = document.getElementById('sampleBtn');
+const form = document.getElementById('uploadForm');
+const progressWrap = document.getElementById('progressWrap');
+const progressFill = document.getElementById('progressFill');
+const progressPct = document.getElementById('progressPct');
+const progressLabel = document.getElementById('progressLabel');
+const errorBox = document.getElementById('errorBox');
+const errorText = document.getElementById('errorText');
+
+let useSample = false;
+
+function showError(msg) {
+  errorText.textContent = msg;
+  errorBox.classList.remove('hidden');
+}
+function hideError() { errorBox.classList.add('hidden'); }
+
+function renderFiles(files) {
+  fileList.innerHTML = '';
+  if (!files.length) { fileList.classList.add('hidden'); analyzeBtn.disabled = true; return; }
+  fileList.classList.remove('hidden');
+  [...files].forEach((f) => {
+    const row = document.createElement('div');
+    row.className = 'panel px-4 py-2.5 flex items-center gap-3 text-[13px]';
+    row.innerHTML = `<i data-lucide="file-text" class="w-4 h-4" style="color:var(--cyan)"></i>
+      <span class="font-mono flex-1 truncate">${f.name}</span>
+      <span class="text-muted font-mono">${(f.size/1024).toFixed(1)} KB</span>`;
+    fileList.appendChild(row);
+  });
+  if (window.lucide) lucide.createIcons();
+  analyzeBtn.disabled = false;
+}
+
+['dragenter','dragover'].forEach(evt => dropzone.addEventListener(evt, (e) => {
+  e.preventDefault(); dropzone.classList.add('dragover');
+}));
+['dragleave','drop'].forEach(evt => dropzone.addEventListener(evt, (e) => {
+  e.preventDefault(); dropzone.classList.remove('dragover');
+}));
+dropzone.addEventListener('drop', (e) => {
+  useSample = false;
+  fileInput.files = e.dataTransfer.files;
+  renderFiles(fileInput.files);
+});
+dropzone.addEventListener('click', () => fileInput.click());
+browseBtn.addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+fileInput.addEventListener('change', () => { useSample = false; renderFiles(fileInput.files); });
+
+sampleBtn.addEventListener('click', () => {
+  useSample = true;
+  fileInput.value = '';
+  fileList.classList.remove('hidden');
+  fileList.innerHTML = `<div class="panel px-4 py-2.5 flex items-center gap-3 text-[13px]">
+    <i data-lucide="flask-conical" class="w-4 h-4" style="color:var(--cyan)"></i>
+    <span class="font-mono flex-1">Sample data selected (ssh_logs.txt + demo_logs.txt)</span></div>`;
+  if (window.lucide) lucide.createIcons();
+  analyzeBtn.disabled = false;
+});
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  hideError();
+  if (!useSample && (!fileInput.files || !fileInput.files.length)) {
+    showError('Please choose a log file or use sample data.');
+    return;
+  }
+
+  analyzeBtn.disabled = true;
+  progressWrap.classList.remove('hidden');
+  progressLabel.textContent = useSample ? 'Loading sample data…' : 'Uploading & parsing…';
+
+  let pct = 0;
+  const ticker = setInterval(() => {
+    pct = Math.min(92, pct + Math.random() * 12);
+    progressFill.style.width = pct + '%';
+    progressPct.textContent = Math.round(pct) + '%';
+  }, 220);
+
+  try {
+    const fd = new FormData();
+    if (useSample) {
+      fd.append('use_sample', '1');
+    } else {
+      [...fileInput.files].forEach(f => fd.append('logfiles', f));
+    }
+
+    const res = await fetch("{{ url_for('analyze') }}", { method: 'POST', body: fd });
+    const data = await res.json();
+
+    clearInterval(ticker);
+    progressFill.style.width = '100%';
+    progressPct.textContent = '100%';
+    progressLabel.textContent = data.ok ? 'Analysis complete — redirecting…' : 'Analysis failed';
+
+    if (data.ok) {
+      setTimeout(() => { window.location.href = data.redirect; }, 500);
+    } else {
+      showError(data.error || 'Something went wrong analyzing the log file.');
+      analyzeBtn.disabled = false;
+      progressWrap.classList.add('hidden');
+    }
+  } catch (err) {
+    clearInterval(ticker);
+    showError('Network error while analyzing logs. Please try again.');
+    analyzeBtn.disabled = false;
+    progressWrap.classList.add('hidden');
+  }
+});
+</script>
+{% endblock %}

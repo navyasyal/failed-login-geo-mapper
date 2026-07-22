@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}MITRE ATT&CK{% endblock %}
+
+{% block content %}
+<section class="max-w-[1400px] mx-auto px-4 sm:px-6 py-10">
+
+  {% if not analysis %}
+    <div class="panel p-12 text-center max-w-lg mx-auto mt-10">
+      <i data-lucide="crosshair" class="w-10 h-10 mx-auto mb-4" style="color:var(--cyan)"></i>
+      <h2 class="font-display font-600 text-[18px] mb-2">No MITRE mapping yet</h2>
+      <p class="text-secondary text-[14px] mb-6">Run an analysis to classify detected campaigns against ATT&amp;CK techniques.</p>
+      <a href="{{ url_for('upload_page') }}" class="btn btn-primary text-[13.5px]"><i data-lucide="upload" class="w-4 h-4"></i> Upload Log File</a>
+    </div>
+  {% else %}
+
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-8 fade-in">
+    <div>
+      <p class="font-mono text-[12px] tracking-widest text-secondary mb-1">ADVERSARY TACTICS</p>
+      <h1 class="font-display font-700 text-[1.9rem]">MITRE ATT&amp;CK Mapping</h1>
+      <p class="text-secondary text-[14px] mt-1">{{ analysis.mitre_count }} campaigns classified</p>
+    </div>
+    <a href="{{ url_for('download_report', report_key='mitre_csv') }}" class="btn btn-ghost text-[13px]">
+      <i data-lucide="download" class="w-4 h-4"></i> Export CSV
+    </a>
+  </div>
+
+  {% set unique_techniques = analysis.mitre_data | map(attribute='id') | unique | list %}
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+    {% for tech_id in unique_techniques %}
+      {% set sample = analysis.mitre_data | selectattr('id', 'equalto', tech_id) | first %}
+      {% set count = analysis.mitre_data | selectattr('id', 'equalto', tech_id) | list | length %}
+      <div class="panel p-5 fade-in">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:rgba(34,211,238,0.10); border:1px solid var(--border-mid); color:var(--cyan);">
+              <i data-lucide="crosshair" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="font-display font-700 text-[15.5px]">{{ sample.technique }}</p>
+              <p class="font-mono text-[12px] text-secondary">{{ tech_id }} · {{ sample.tactic }}</p>
+            </div>
+          </div>
+          <span class="badge badge-high">{{ count }} IP{{ 's' if count != 1 }}</span>
+        </div>
+        <p class="text-secondary text-[13px] leading-relaxed">
+          {{ descriptions.get(tech_id, "Adversary technique detected via repeated authentication failures consistent with automated credential guessing.") }}
+        </p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="panel p-5 fade-in">
+    <h3 class="font-display font-600 text-[15px] mb-4">Per-IP Technique Mapping</h3>
+    <div class="overflow-x-auto">
+      <table class="data-table">
+        <thead>
+          <tr><th>IP Address</th><th>Technique</th><th>Technique ID</th><th>Tactic</th></tr>
+        </thead>
+        <tbody>
+          {% for row in analysis.mitre_data %}
+          <tr>
+            <td>{{ row.ip }}</td>
+            <td class="font-body">{{ row.technique }}</td>
+            <td>{{ row.id }}</td>
+            <td class="font-body">{{ row.tactic }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% endif %}
+</section>
+{% endblock %}

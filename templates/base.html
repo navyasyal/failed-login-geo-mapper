@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Failed Login Geo-Mapper{% endblock %} · SOC Console</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2218%22 font-size=%2218%22>🛰️</text></svg>">
+{% block head %}{% endblock %}
+</head>
+<body class="font-body">
+<div class="app-shell">
+
+  <!-- ============================= TOP NAV ============================= -->
+  <header class="topnav">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-4">
+
+        <a href="{{ url_for('index') }}" class="flex items-center gap-3 shrink-0">
+          <span class="brand-mark">
+            <i data-lucide="radar" class="w-[18px] h-[18px]"></i>
+          </span>
+          <span class="font-display font-700 tracking-wide text-[15px] leading-tight hidden sm:block">
+            FAILED LOGIN<br><span class="text-cyan-400" style="color:var(--cyan)">GEO&#8209;MAPPER</span>
+          </span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1 overflow-x-auto">
+          <a href="{{ url_for('index') }}" class="nav-link {{ 'active' if request.endpoint=='index' }}">Home</a>
+          <a href="{{ url_for('upload_page') }}" class="nav-link {{ 'active' if request.endpoint=='upload_page' }}">Upload</a>
+          <a href="{{ url_for('dashboard_page') }}" class="nav-link {{ 'active' if request.endpoint=='dashboard_page' }}">Dashboard</a>
+          <a href="{{ url_for('map_page') }}" class="nav-link {{ 'active' if request.endpoint=='map_page' }}">World Map</a>
+          <a href="{{ url_for('charts_page') }}" class="nav-link {{ 'active' if request.endpoint=='charts_page' }}">Charts</a>
+          <a href="{{ url_for('bruteforce_page') }}" class="nav-link {{ 'active' if request.endpoint=='bruteforce_page' }}">Brute Force</a>
+          <a href="{{ url_for('mitre_page') }}" class="nav-link {{ 'active' if request.endpoint=='mitre_page' }}">MITRE ATT&amp;CK</a>
+          <a href="{{ url_for('reports_page') }}" class="nav-link {{ 'active' if request.endpoint=='reports_page' }}">Reports</a>
+          <a href="{{ url_for('about_page') }}" class="nav-link {{ 'active' if request.endpoint=='about_page' }}">About</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full" style="background:rgba(255,255,255,0.03); border:1px solid var(--border-hair);">
+            {% if analysis %}
+              <span class="pulse-dot"></span>
+              <span class="font-mono text-[11px] text-secondary">SESSION ACTIVE</span>
+            {% else %}
+              <span class="pulse-dot idle"></span>
+              <span class="font-mono text-[11px] text-muted">NO DATA LOADED</span>
+            {% endif %}
+          </div>
+          <a href="{{ url_for('upload_page') }}" class="btn btn-primary !py-2 !px-4 text-[13px]">
+            <i data-lucide="upload" class="w-4 h-4"></i><span class="hidden sm:inline">Analyze Logs</span>
+          </a>
+          <button id="mobileNavBtn" class="lg:hidden btn btn-ghost !p-2">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile nav -->
+    <div id="mobileNav" class="hidden lg:hidden border-t divider-hair px-4 pb-3 pt-2 flex flex-col gap-1">
+      <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+      <a href="{{ url_for('upload_page') }}" class="nav-link">Upload</a>
+      <a href="{{ url_for('dashboard_page') }}" class="nav-link">Dashboard</a>
+      <a href="{{ url_for('map_page') }}" class="nav-link">World Map</a>
+      <a href="{{ url_for('charts_page') }}" class="nav-link">Charts</a>
+      <a href="{{ url_for('bruteforce_page') }}" class="nav-link">Brute Force</a>
+      <a href="{{ url_for('mitre_page') }}" class="nav-link">MITRE ATT&amp;CK</a>
+      <a href="{{ url_for('reports_page') }}" class="nav-link">Reports</a>
+      <a href="{{ url_for('about_page') }}" class="nav-link">About</a>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 pt-4">
+        {% for msg in messages %}
+          <div class="panel px-4 py-3 mb-2 flex items-center gap-2 text-[14px]" style="border-color: rgba(251,191,36,0.3);">
+            <i data-lucide="alert-triangle" class="w-4 h-4" style="color:var(--amber)"></i>
+            <span>{{ msg }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- ============================= PAGE BODY ============================= -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer class="border-t divider-hair mt-16">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="brand-mark"><i data-lucide="radar" class="w-[16px] h-[16px]"></i></span>
+        <div>
+          <p class="font-display font-600 text-[14px]">FAILED LOGIN GEO-MAPPER</p>
+          <p class="text-muted text-[12px] font-mono">SSH threat intelligence &amp; brute-force detection console</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-secondary font-mono">
+        <a href="{{ url_for('about_page') }}" class="hover:text-cyan-300" style="transition:color .15s">About</a>
+        <a href="{{ url_for('reports_page') }}" class="hover:text-cyan-300" style="transition:color .15s">Reports</a>
+        <a href="https://attack.mitre.org/techniques/T1110/" target="_blank" rel="noopener" class="hover:text-cyan-300" style="transition:color .15s">MITRE ATT&amp;CK</a>
+      </div>
+      <p class="text-muted text-[12px] font-mono">Built for defensive security research &amp; portfolio use.</p>
+    </div>
+  </footer>
+
+</div>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

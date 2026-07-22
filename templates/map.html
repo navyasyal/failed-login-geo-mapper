@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}World Map{% endblock %}
+
+{% block content %}
+<section class="max-w-[1400px] mx-auto px-4 sm:px-6 py-10">
+
+  {% if not analysis %}
+    <div class="panel p-12 text-center max-w-lg mx-auto mt-10">
+      <i data-lucide="globe" class="w-10 h-10 mx-auto mb-4" style="color:var(--cyan)"></i>
+      <h2 class="font-display font-600 text-[18px] mb-2">No map data yet</h2>
+      <p class="text-secondary text-[14px] mb-6">Run an analysis first to plot attacker locations on the world map.</p>
+      <a href="{{ url_for('upload_page') }}" class="btn btn-primary text-[13.5px]"><i data-lucide="upload" class="w-4 h-4"></i> Upload Log File</a>
+    </div>
+  {% else %}
+
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-6 fade-in">
+    <div>
+      <p class="font-mono text-[12px] tracking-widest text-secondary mb-1">GEOSPATIAL VIEW</p>
+      <h1 class="font-display font-700 text-[1.9rem]">Attacker World Map</h1>
+      <p class="text-secondary text-[14px] mt-1">{{ analysis.map_marker_count }} geolocated attempts plotted · {{ analysis.countries }} countries</p>
+    </div>
+    <div class="flex gap-3">
+      <button id="fullscreenBtn" class="btn btn-outline text-[13px]">
+        <i data-lucide="maximize" class="w-4 h-4"></i> Fullscreen
+      </button>
+      <a href="{{ url_for('download_report', report_key='world_map_html') }}" class="btn btn-ghost text-[13px]">
+        <i data-lucide="download" class="w-4 h-4"></i> Download Map
+      </a>
+    </div>
+  </div>
+
+  <div class="map-frame-wrap fade-in" id="mapWrap">
+    <iframe id="mapFrame" src="{{ url_for('output_file', filename='world_map.html') }}" style="height: 640px;"></iframe>
+  </div>
+
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const fullscreenBtn = document.getElementById('fullscreenBtn');
+const mapWrap = document.getElementById('mapWrap');
+if (fullscreenBtn) {
+  fullscreenBtn.addEventListener('click', () => {
+    if (mapWrap.requestFullscreen) mapWrap.requestFullscreen();
+    else if (mapWrap.webkitRequestFullscreen) mapWrap.webkitRequestFullscreen();
+  });
+}
+</script>
+{% endblock %}

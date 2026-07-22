@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Charts{% endblock %}
+
+{% block content %}
+<section class="max-w-[1400px] mx-auto px-4 sm:px-6 py-10">
+
+  {% if not analysis %}
+    <div class="panel p-12 text-center max-w-lg mx-auto mt-10">
+      <i data-lucide="bar-chart-3" class="w-10 h-10 mx-auto mb-4" style="color:var(--cyan)"></i>
+      <h2 class="font-display font-600 text-[18px] mb-2">No chart data yet</h2>
+      <p class="text-secondary text-[14px] mb-6">Run an analysis to see attacker and severity breakdowns.</p>
+      <a href="{{ url_for('upload_page') }}" class="btn btn-primary text-[13.5px]"><i data-lucide="upload" class="w-4 h-4"></i> Upload Log File</a>
+    </div>
+  {% else %}
+
+  <div class="mb-8 fade-in">
+    <p class="font-mono text-[12px] tracking-widest text-secondary mb-1">ANALYTICS</p>
+    <h1 class="font-display font-700 text-[1.9rem]">Attack Charts</h1>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+    <div class="panel p-5 fade-in">
+      <h3 class="font-display font-600 text-[15px] mb-4">Top Attacker IPs</h3>
+      <canvas id="ipsChart" height="260"></canvas>
+    </div>
+    <div class="panel p-5 fade-in fade-in-2">
+      <h3 class="font-display font-600 text-[15px] mb-4">Country Distribution</h3>
+      <canvas id="countryChart" height="260"></canvas>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="panel p-5 fade-in fade-in-3">
+      <h3 class="font-display font-600 text-[15px] mb-4">Brute Force Severity</h3>
+      <canvas id="severityChart" height="260"></canvas>
+    </div>
+    <div class="panel p-5 fade-in fade-in-4">
+      <h3 class="font-display font-600 text-[15px] mb-4">Static Chart Exports</h3>
+      <p class="text-secondary text-[13px] mb-4">Original matplotlib renders from the analysis engine, suitable for reports.</p>
+      <div class="grid grid-cols-1 gap-3">
+        <img src="{{ url_for('output_file', filename='top_attackers.png') }}" alt="Top attackers chart" class="rounded-lg border" style="border-color:var(--border-hair)">
+        <img src="{{ url_for('output_file', filename='country_distribution.png') }}" alt="Country distribution chart" class="rounded-lg border" style="border-color:var(--border-hair)">
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="chartsData">{{ analysis | default({}) | tojson }}</script>
+
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% if analysis %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script>
+const CYAN = '#22d3ee', BLUE = '#3b82f6', GREEN = '#34d399', AMBER = '#fbbf24', RED = '#f87171', ORANGE='#fb923c';
+Chart.defaults.color = '#93a4b8';
+Chart.defaults.font.family = "'JetBrains Mono', monospace";
+Chart.defaults.borderColor = 'rgba(103, 232, 249, 0.10)';
+
+const analysisData = JSON.parse(document.getElementById('chartsData').textContent);
+
+new Chart(document.getElementById('ipsChart'), {
+  type: 'bar',
+  data: {
+    labels: analysisData.top_ips.slice(0, 10).map(x => x[0]),
+    datasets: [{
+      label: 'Attempts',
+      data: analysisData.top_ips.slice(0, 10).map(x => x[1]),
+      backgroundColor: 'rgba(34, 211, 238, 0.55)',
+      borderColor: CYAN, borderWidth: 1, borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, grid: { color: 'rgba(103,232,249,0.06)' } }, x: { grid: { display: false } } }
+  }
+});
+
+new Chart(document.getElementById('countryChart'), {
+  type: 'pie',
+  data: {
+    labels: analysisData.country_summary.slice(0, 8).map(x => x[0]),
+    datasets: [{
+      data: analysisData.country_summary.slice(0, 8).map(x => x[1]),
+      backgroundColor: [CYAN, BLUE, GREEN, AMBER, ORANGE, RED, '#a78bfa', '#f472b6'],
+      borderColor: '#0a0f16', borderWidth: 2,
+    }]
+  },
+  options: { responsive: true, plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } } } }
+});
+
+new Chart(document.getElementById('severityChart'), {
+  type: 'doughnut',
+  data: {
+    labels: Object.keys(analysisData.severity_counts),
+    datasets: [{
+      data: Object.values(analysisData.severity_counts),
+      backgroundColor: [RED, ORANGE, AMBER],
+      borderColor: '#0a0f16', borderWidth: 2,
+    }]
+  },
+  options: { responsive: true, plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } } } }
+});
+</script>
+{% endif %}
+{% endblock %}

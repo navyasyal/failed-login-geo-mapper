@@ -1,0 +1,10 @@
+Flask==3.0.3
+Werkzeug==3.0.4
+pandas
+requests
+folium
+pycountry
+tabulate
+matplotlib
+reportlab
+gunicorn

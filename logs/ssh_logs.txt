@@ -1,0 +1,304 @@
+Mar 31 11:04:10 kali systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+Mar 31 11:04:10 kali sshd[2585]: Server listening on 0.0.0.0 port 22.
+Mar 31 11:04:10 kali sshd[2585]: Server listening on :: port 22.
+Mar 31 11:04:10 kali systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+Mar 31 11:05:46 kali sshd-session[2741]: Invalid user fakeuser from ::1 port 45866
+Mar 31 11:05:57 kali sshd-session[2741]: pam_unix(sshd:auth): check pass; user unknown
+Mar 31 11:05:57 kali sshd-session[2741]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Mar 31 11:05:57 kali sshd-session[2741]: pam_winbind(sshd:auth): getting password (0x00000388)
+Mar 31 11:05:57 kali sshd-session[2741]: pam_winbind(sshd:auth): pam_get_item returned a password
+Mar 31 11:05:59 kali sshd-session[2741]: Failed password for invalid user fakeuser from ::1 port 45866 ssh2
+Mar 31 11:06:04 kali sshd-session[2741]: pam_unix(sshd:auth): check pass; user unknown
+Mar 31 11:06:04 kali sshd-session[2741]: pam_winbind(sshd:auth): getting password (0x00000388)
+Mar 31 11:06:04 kali sshd-session[2741]: pam_winbind(sshd:auth): pam_get_item returned a password
+Mar 31 11:06:07 kali sshd-session[2741]: Failed password for invalid user fakeuser from ::1 port 45866 ssh2
+Mar 31 11:06:10 kali sshd-session[2741]: pam_unix(sshd:auth): check pass; user unknown
+Mar 31 11:06:10 kali sshd-session[2741]: pam_winbind(sshd:auth): getting password (0x00000388)
+Mar 31 11:06:10 kali sshd-session[2741]: pam_winbind(sshd:auth): pam_get_item returned a password
+Mar 31 11:06:12 kali sshd-session[2741]: Failed password for invalid user fakeuser from ::1 port 45866 ssh2
+Mar 31 11:06:14 kali sshd-session[2741]: Connection closed by invalid user fakeuser ::1 port 45866 [preauth]
+Mar 31 11:06:14 kali sshd-session[2741]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 01 03:37:40 kali sshd-session[58828]: Invalid user fakeuser from ::1 port 45492
+Apr 01 03:37:44 kali sshd-session[58828]: pam_unix(sshd:auth): check pass; user unknown
+Apr 01 03:37:44 kali sshd-session[58828]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 01 03:37:44 kali sshd-session[58828]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 01 03:37:44 kali sshd-session[58828]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 01 03:37:46 kali sshd-session[58828]: Failed password for invalid user fakeuser from ::1 port 45492 ssh2
+Apr 01 03:37:49 kali sshd-session[58828]: pam_unix(sshd:auth): check pass; user unknown
+Apr 01 03:37:49 kali sshd-session[58828]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 01 03:37:49 kali sshd-session[58828]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 01 03:37:51 kali sshd-session[58828]: Failed password for invalid user fakeuser from ::1 port 45492 ssh2
+Apr 01 03:37:57 kali sshd-session[58828]: pam_unix(sshd:auth): check pass; user unknown
+Apr 01 03:37:57 kali sshd-session[58828]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 01 03:37:57 kali sshd-session[58828]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 01 03:37:59 kali sshd-session[58828]: Failed password for invalid user fakeuser from ::1 port 45492 ssh2
+Apr 01 03:38:00 kali sshd-session[58828]: Connection closed by invalid user fakeuser ::1 port 45492 [preauth]
+Apr 01 03:38:00 kali sshd-session[58828]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+-- Boot 7fcba814c3f64a919fc912b48189b69c --
+Apr 14 19:36:04 kali systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+Apr 14 19:36:04 kali sshd[5819]: Server listening on 0.0.0.0 port 22.
+Apr 14 19:36:04 kali sshd[5819]: Server listening on :: port 22.
+Apr 14 19:36:04 kali systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+Apr 14 19:36:59 kali sshd-session[6212]: Invalid user fakeuser from ::1 port 39840
+Apr 14 19:37:02 kali sshd-session[6212]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:37:02 kali sshd-session[6212]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:37:02 kali sshd-session[6212]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:37:02 kali sshd-session[6212]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:37:04 kali sshd-session[6212]: Failed password for invalid user fakeuser from ::1 port 39840 ssh2
+Apr 14 19:37:07 kali sshd-session[6212]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:37:07 kali sshd-session[6212]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:37:07 kali sshd-session[6212]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:37:09 kali sshd-session[6212]: Failed password for invalid user fakeuser from ::1 port 39840 ssh2
+Apr 14 19:37:11 kali sshd-session[6212]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:37:11 kali sshd-session[6212]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:37:11 kali sshd-session[6212]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:37:13 kali sshd-session[6212]: Failed password for invalid user fakeuser from ::1 port 39840 ssh2
+Apr 14 19:37:13 kali sshd-session[6212]: Connection closed by invalid user fakeuser ::1 port 39840 [preauth]
+Apr 14 19:37:13 kali sshd-session[6212]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:37:14 kali sshd-session[6219]: Invalid user fakeuser from ::1 port 48880
+Apr 14 19:37:16 kali sshd-session[6219]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:37:16 kali sshd-session[6219]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:37:16 kali sshd-session[6219]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:37:16 kali sshd-session[6219]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:37:18 kali sshd-session[6219]: Failed password for invalid user fakeuser from ::1 port 48880 ssh2
+Apr 14 19:37:21 kali sshd-session[6219]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:37:21 kali sshd-session[6219]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:37:21 kali sshd-session[6219]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:37:23 kali sshd-session[6219]: Failed password for invalid user fakeuser from ::1 port 48880 ssh2
+Apr 14 19:37:25 kali sshd-session[6219]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:37:25 kali sshd-session[6219]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:37:25 kali sshd-session[6219]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:37:27 kali sshd-session[6219]: Failed password for invalid user fakeuser from ::1 port 48880 ssh2
+Apr 14 19:37:27 kali sshd-session[6219]: Connection closed by invalid user fakeuser ::1 port 48880 [preauth]
+Apr 14 19:37:27 kali sshd-session[6219]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:37:27 kali sshd-session[6222]: Invalid user fakeuser from ::1 port 51470
+Apr 14 19:37:29 kali sshd-session[6222]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:37:29 kali sshd-session[6222]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:37:29 kali sshd-session[6222]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:37:29 kali sshd-session[6222]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:37:31 kali sshd-session[6222]: Failed password for invalid user fakeuser from ::1 port 51470 ssh2
+Apr 14 19:37:34 kali sshd-session[6222]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:37:34 kali sshd-session[6222]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:37:34 kali sshd-session[6222]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:37:36 kali sshd-session[6222]: Failed password for invalid user fakeuser from ::1 port 51470 ssh2
+Apr 14 19:37:37 kali sshd-session[6222]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:37:37 kali sshd-session[6222]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:37:37 kali sshd-session[6222]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:37:39 kali sshd-session[6222]: Failed password for invalid user fakeuser from ::1 port 51470 ssh2
+Apr 14 19:37:40 kali sshd-session[6222]: Connection closed by invalid user fakeuser ::1 port 51470 [preauth]
+Apr 14 19:37:40 kali sshd-session[6222]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:37:40 kali sshd-session[6225]: Invalid user fakeuser from ::1 port 55830
+Apr 14 19:37:41 kali sshd-session[6225]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:37:41 kali sshd-session[6225]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:37:41 kali sshd-session[6225]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:37:41 kali sshd-session[6225]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:37:43 kali sshd-session[6225]: Failed password for invalid user fakeuser from ::1 port 55830 ssh2
+Apr 14 19:37:49 kali sshd-session[6225]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:37:49 kali sshd-session[6225]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:37:49 kali sshd-session[6225]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:37:51 kali sshd-session[6225]: Failed password for invalid user fakeuser from ::1 port 55830 ssh2
+Apr 14 19:37:53 kali sshd-session[6225]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:37:53 kali sshd-session[6225]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:37:53 kali sshd-session[6225]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:37:55 kali sshd-session[6225]: Failed password for invalid user fakeuser from ::1 port 55830 ssh2
+Apr 14 19:37:55 kali sshd-session[6225]: Connection closed by invalid user fakeuser ::1 port 55830 [preauth]
+Apr 14 19:37:55 kali sshd-session[6225]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:37:55 kali sshd-session[6228]: Invalid user fakeuser from ::1 port 45672
+Apr 14 19:37:57 kali sshd-session[6228]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:37:57 kali sshd-session[6228]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:37:57 kali sshd-session[6228]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:37:57 kali sshd-session[6228]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:37:59 kali sshd-session[6228]: Failed password for invalid user fakeuser from ::1 port 45672 ssh2
+Apr 14 19:38:01 kali sshd-session[6228]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:38:01 kali sshd-session[6228]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:38:01 kali sshd-session[6228]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:38:03 kali sshd-session[6228]: Failed password for invalid user fakeuser from ::1 port 45672 ssh2
+Apr 14 19:38:04 kali sshd-session[6228]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:38:04 kali sshd-session[6228]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:38:04 kali sshd-session[6228]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:38:06 kali sshd-session[6228]: Failed password for invalid user fakeuser from ::1 port 45672 ssh2
+Apr 14 19:38:07 kali sshd-session[6228]: Connection closed by invalid user fakeuser ::1 port 45672 [preauth]
+Apr 14 19:38:07 kali sshd-session[6228]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:38:07 kali sshd-session[6233]: Invalid user fakeuser from ::1 port 47904
+Apr 14 19:38:22 kali sshd-session[6233]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:38:22 kali sshd-session[6233]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:38:22 kali sshd-session[6233]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:38:22 kali sshd-session[6233]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:38:24 kali sshd-session[6233]: Failed password for invalid user fakeuser from ::1 port 47904 ssh2
+Apr 14 19:38:26 kali sshd-session[6233]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:38:26 kali sshd-session[6233]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:38:26 kali sshd-session[6233]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:38:28 kali sshd-session[6233]: Failed password for invalid user fakeuser from ::1 port 47904 ssh2
+Apr 14 19:38:33 kali sshd-session[6233]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:38:33 kali sshd-session[6233]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:38:33 kali sshd-session[6233]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:38:35 kali sshd-session[6233]: Failed password for invalid user fakeuser from ::1 port 47904 ssh2
+Apr 14 19:38:37 kali sshd-session[6233]: Connection closed by invalid user fakeuser ::1 port 47904 [preauth]
+Apr 14 19:38:37 kali sshd-session[6233]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:38:37 kali sshd-session[6236]: Invalid user fakeuser from ::1 port 33616
+Apr 14 19:38:40 kali sshd-session[6236]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:38:40 kali sshd-session[6236]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:38:40 kali sshd-session[6236]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:38:40 kali sshd-session[6236]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:38:42 kali sshd-session[6236]: Failed password for invalid user fakeuser from ::1 port 33616 ssh2
+Apr 14 19:38:44 kali sshd-session[6236]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:38:44 kali sshd-session[6236]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:38:44 kali sshd-session[6236]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:38:47 kali sshd-session[6236]: Failed password for invalid user fakeuser from ::1 port 33616 ssh2
+Apr 14 19:38:59 kali sshd-session[6236]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:38:59 kali sshd-session[6236]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:38:59 kali sshd-session[6236]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:39:01 kali sshd-session[6236]: Failed password for invalid user fakeuser from ::1 port 33616 ssh2
+Apr 14 19:39:01 kali sshd-session[6236]: Connection closed by invalid user fakeuser ::1 port 33616 [preauth]
+Apr 14 19:39:01 kali sshd-session[6236]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:39:02 kali sshd-session[6287]: Invalid user fakeuser from ::1 port 41196
+Apr 14 19:39:05 kali sshd-session[6287]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:39:05 kali sshd-session[6287]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:39:05 kali sshd-session[6287]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:39:05 kali sshd-session[6287]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:39:06 kali sshd-session[6287]: Failed password for invalid user fakeuser from ::1 port 41196 ssh2
+Apr 14 19:39:09 kali sshd-session[6287]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:39:09 kali sshd-session[6287]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:39:09 kali sshd-session[6287]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:39:12 kali sshd-session[6287]: Failed password for invalid user fakeuser from ::1 port 41196 ssh2
+Apr 14 19:39:54 kali sshd-session[6287]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:39:54 kali sshd-session[6287]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:39:54 kali sshd-session[6287]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:39:56 kali sshd-session[6287]: Failed password for invalid user fakeuser from ::1 port 41196 ssh2
+Apr 14 19:39:56 kali sshd-session[6287]: Connection closed by invalid user fakeuser ::1 port 41196 [preauth]
+Apr 14 19:39:56 kali sshd-session[6287]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:39:56 kali sshd-session[6293]: Invalid user fakeuser from ::1 port 43390
+Apr 14 19:39:58 kali sshd-session[6293]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:39:58 kali sshd-session[6293]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:39:58 kali sshd-session[6293]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:39:58 kali sshd-session[6293]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:40:00 kali sshd-session[6293]: Failed password for invalid user fakeuser from ::1 port 43390 ssh2
+Apr 14 19:40:03 kali sshd-session[6293]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:40:03 kali sshd-session[6293]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:40:03 kali sshd-session[6293]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:40:05 kali sshd-session[6293]: Failed password for invalid user fakeuser from ::1 port 43390 ssh2
+Apr 14 19:40:10 kali sshd-session[6293]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:40:10 kali sshd-session[6293]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:40:10 kali sshd-session[6293]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:40:11 kali sshd-session[6293]: Failed password for invalid user fakeuser from ::1 port 43390 ssh2
+Apr 14 19:40:12 kali sshd-session[6293]: Connection closed by invalid user fakeuser ::1 port 43390 [preauth]
+Apr 14 19:40:12 kali sshd-session[6293]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:40:12 kali sshd-session[6299]: Invalid user fakeuser from ::1 port 42244
+Apr 14 19:40:14 kali sshd-session[6299]: pam_unix(sshd:auth): check pass; user unknown
+Apr 14 19:40:14 kali sshd-session[6299]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::1
+Apr 14 19:40:14 kali sshd-session[6299]: pam_winbind(sshd:auth): getting password (0x00000388)
+Apr 14 19:40:14 kali sshd-session[6299]: pam_winbind(sshd:auth): pam_get_item returned a password
+Apr 14 19:40:17 kali sshd-session[6299]: Failed password for invalid user fakeuser from ::1 port 42244 ssh2
+Apr 14 19:40:19 kali sshd-session[6299]: Failed password for invalid user fakeuser from ::1 port 42244 ssh2
+Apr 14 19:40:21 kali sshd-session[6299]: Failed password for invalid user fakeuser from ::1 port 42244 ssh2
+Apr 14 19:40:21 kali sshd-session[6299]: Connection closed by invalid user fakeuser ::1 port 42244 [preauth]
+Apr 14 19:40:21 kali sshd-session[6303]: Invalid user fakeuser from ::1 port 42250
+Apr 14 19:40:22 kali sshd-session[6303]: Failed none for invalid user fakeuser from ::1 port 42250 ssh2
+Apr 14 19:40:23 kali sshd-session[6303]: Failed password for invalid user fakeuser from ::1 port 42250 ssh2
+Apr 14 19:40:24 kali sshd-session[6303]: Failed password for invalid user fakeuser from ::1 port 42250 ssh2
+Apr 14 19:40:24 kali sshd-session[6303]: Connection closed by invalid user fakeuser ::1 port 42250 [preauth]
+Apr 14 19:40:24 kali sshd-session[6306]: Invalid user fakeuser from ::1 port 36036
+Apr 14 19:40:25 kali sshd-session[6306]: Failed none for invalid user fakeuser from ::1 port 36036 ssh2
+Apr 14 19:40:25 kali sshd-session[6306]: Failed password for invalid user fakeuser from ::1 port 36036 ssh2
+Apr 14 19:40:25 kali sshd-session[6306]: Failed password for invalid user fakeuser from ::1 port 36036 ssh2
+Apr 14 19:40:25 kali sshd-session[6306]: Connection closed by invalid user fakeuser ::1 port 36036 [preauth]
+Apr 14 19:40:26 kali sshd-session[6309]: Invalid user fakeuser from ::1 port 36044
+Apr 14 19:40:26 kali sshd-session[6309]: Failed none for invalid user fakeuser from ::1 port 36044 ssh2
+Apr 14 19:40:27 kali sshd-session[6309]: Failed password for invalid user fakeuser from ::1 port 36044 ssh2
+Apr 14 19:40:27 kali sshd-session[6309]: Failed password for invalid user fakeuser from ::1 port 36044 ssh2
+Apr 14 19:40:27 kali sshd-session[6309]: Connection closed by invalid user fakeuser ::1 port 36044 [preauth]
+Apr 14 19:40:27 kali sshd-session[6312]: Invalid user fakeuser from ::1 port 36052
+Apr 14 19:40:27 kali sshd-session[6312]: Failed none for invalid user fakeuser from ::1 port 36052 ssh2
+Apr 14 19:40:27 kali sshd-session[6312]: Failed password for invalid user fakeuser from ::1 port 36052 ssh2
+Apr 14 19:40:28 kali sshd-session[6312]: Failed password for invalid user fakeuser from ::1 port 36052 ssh2
+Apr 14 19:40:28 kali sshd-session[6312]: Connection closed by invalid user fakeuser ::1 port 36052 [preauth]
+Apr 14 19:40:28 kali sshd[5819]: srclimit_penalise: ::1/128: activating ipv6 penalty of 18 seconds for penalty: failed authentication
+Apr 14 19:40:28 kali sshd[5819]: drop connection #0 from [::1]:36058 on [::1]:22 penalty: failed authentication
+Apr 14 19:40:28 kali sshd[5819]: drop connection #0 from [::1]:36068 on [::1]:22 penalty: failed authentication
+Apr 14 19:40:28 kali sshd[5819]: drop connection #0 from [::1]:36082 on [::1]:22 penalty: failed authentication
+Apr 14 19:40:28 kali sshd[5819]: drop connection #0 from [::1]:36084 on [::1]:22 penalty: failed authentication
+Apr 14 19:40:28 kali sshd[5819]: drop connection #0 from [::1]:36092 on [::1]:22 penalty: failed authentication
+Apr 14 19:40:28 kali sshd[5819]: drop connection #0 from [::1]:36104 on [::1]:22 penalty: failed authentication
+Apr 15 14:48:34 kali sshd-session[9928]: Connection closed by 172.19.8.214 port 34020
+Apr 15 14:48:34 kali sshd-session[9929]: Connection closed by 172.19.8.214 port 34022
+Apr 15 14:52:13 kali sshd-session[9940]: Connection closed by 172.19.8.214 port 33800
+Apr 15 14:52:14 kali sshd-session[9941]: Connection closed by 172.19.8.214 port 33812
+-- Boot 04629364f7ce40e8ad3ba9a8c33a5a16 --
+Jul 17 13:58:12 kali systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+Jul 17 13:58:12 kali sshd[742]: Server listening on 0.0.0.0 port 22.
+Jul 17 13:58:12 kali sshd[742]: Server listening on :: port 22.
+Jul 17 13:58:12 kali systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+Jul 17 14:03:31 kali sshd-session[2366]: Invalid user fakeuser from 192.168.29.211 port 58835
+Jul 17 14:03:35 kali sshd-session[2366]: pam_unix(sshd:auth): check pass; user unknown
+Jul 17 14:03:35 kali sshd-session[2366]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.29.211
+Jul 17 14:03:35 kali sshd-session[2366]: pam_winbind(sshd:auth): getting password (0x00000388)
+Jul 17 14:03:35 kali sshd-session[2366]: pam_winbind(sshd:auth): pam_get_item returned a password
+Jul 17 14:03:37 kali sshd-session[2366]: Failed password for invalid user fakeuser from 192.168.29.211 port 58835 ssh2
+Jul 17 14:03:40 kali sshd-session[2366]: pam_unix(sshd:auth): check pass; user unknown
+Jul 17 14:03:40 kali sshd-session[2366]: pam_winbind(sshd:auth): getting password (0x00000388)
+Jul 17 14:03:40 kali sshd-session[2366]: pam_winbind(sshd:auth): pam_get_item returned a password
+Jul 17 14:03:42 kali sshd-session[2366]: Failed password for invalid user fakeuser from 192.168.29.211 port 58835 ssh2
+Jul 17 14:03:44 kali sshd-session[2366]: pam_unix(sshd:auth): check pass; user unknown
+Jul 17 14:03:44 kali sshd-session[2366]: pam_winbind(sshd:auth): getting password (0x00000388)
+Jul 17 14:03:44 kali sshd-session[2366]: pam_winbind(sshd:auth): pam_get_item returned a password
+Jul 17 14:03:46 kali sshd-session[2366]: Failed password for invalid user fakeuser from 192.168.29.211 port 58835 ssh2
+Jul 17 14:03:47 kali sshd-session[2366]: Connection reset by invalid user fakeuser 192.168.29.211 port 58835 [preauth]
+Jul 17 14:03:47 kali sshd-session[2366]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.29.211
+Jul 17 14:03:54 kali sshd-session[2368]: Invalid user fakeuser from 192.168.29.211 port 58862
+Jul 17 14:03:56 kali sshd-session[2368]: pam_unix(sshd:auth): check pass; user unknown
+Jul 17 14:03:56 kali sshd-session[2368]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.29.211
+Jul 17 14:03:56 kali sshd-session[2368]: pam_winbind(sshd:auth): getting password (0x00000388)
+Jul 17 14:03:56 kali sshd-session[2368]: pam_winbind(sshd:auth): pam_get_item returned a password
+Jul 17 14:03:58 kali sshd-session[2368]: Failed password for invalid user fakeuser from 192.168.29.211 port 58862 ssh2
+Jul 17 14:04:00 kali sshd-session[2368]: pam_unix(sshd:auth): check pass; user unknown
+Jul 17 14:04:00 kali sshd-session[2368]: pam_winbind(sshd:auth): getting password (0x00000388)
+Jul 17 14:04:00 kali sshd-session[2368]: pam_winbind(sshd:auth): pam_get_item returned a password
+Jul 17 14:04:03 kali sshd-session[2368]: Failed password for invalid user fakeuser from 192.168.29.211 port 58862 ssh2
+Jul 17 14:04:07 kali sshd-session[2368]: pam_unix(sshd:auth): check pass; user unknown
+Jul 17 14:04:07 kali sshd-session[2368]: pam_winbind(sshd:auth): getting password (0x00000388)
+Jul 17 14:04:07 kali sshd-session[2368]: pam_winbind(sshd:auth): pam_get_item returned a password
+Jul 17 14:04:09 kali sshd-session[2368]: Failed password for invalid user fakeuser from 192.168.29.211 port 58862 ssh2
+Jul 17 14:04:09 kali sshd-session[2368]: Connection reset by invalid user fakeuser 192.168.29.211 port 58862 [preauth]
+Jul 17 14:04:09 kali sshd-session[2368]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.29.211
+Jul 17 14:04:12 kali sshd-session[2373]: Invalid user fakeuser from 192.168.29.211 port 58876
+Jul 17 14:04:17 kali sshd-session[2373]: pam_unix(sshd:auth): check pass; user unknown
+Jul 17 14:04:17 kali sshd-session[2373]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.29.211
+Jul 17 14:04:17 kali sshd-session[2373]: pam_winbind(sshd:auth): getting password (0x00000388)
+Jul 17 14:04:17 kali sshd-session[2373]: pam_winbind(sshd:auth): pam_get_item returned a password
+Jul 17 14:04:19 kali sshd-session[2373]: Failed password for invalid user fakeuser from 192.168.29.211 port 58876 ssh2
+Jul 17 14:04:19 kali sshd-session[2373]: Failed password for invalid user fakeuser from 192.168.29.211 port 58876 ssh2
+Jul 17 14:04:20 kali sshd-session[2373]: Failed password for invalid user fakeuser from 192.168.29.211 port 58876 ssh2
+Jul 17 14:04:20 kali sshd-session[2373]: Connection reset by invalid user fakeuser 192.168.29.211 port 58876 [preauth]
+Jul 17 14:04:23 kali sshd-session[2375]: Invalid user fakeuser from 192.168.29.211 port 58884
+Jul 17 14:04:23 kali sshd-session[2375]: Failed none for invalid user fakeuser from 192.168.29.211 port 58884 ssh2
+Jul 17 14:04:23 kali sshd-session[2375]: Failed password for invalid user fakeuser from 192.168.29.211 port 58884 ssh2
+Jul 17 14:04:24 kali sshd-session[2375]: Failed password for invalid user fakeuser from 192.168.29.211 port 58884 ssh2
+Jul 17 14:04:24 kali sshd-session[2375]: Connection reset by invalid user fakeuser 192.168.29.211 port 58884 [preauth]
+Jul 17 14:04:25 kali sshd-session[2377]: Invalid user fakeuser from 192.168.29.211 port 58886
+Jul 17 14:04:25 kali sshd-session[2377]: Failed none for invalid user fakeuser from 192.168.29.211 port 58886 ssh2
+Jul 17 14:04:26 kali sshd-session[2377]: Failed password for invalid user fakeuser from 192.168.29.211 port 58886 ssh2
+Jul 17 14:04:26 kali sshd-session[2377]: Failed password for invalid user fakeuser from 192.168.29.211 port 58886 ssh2
+Jul 17 14:04:26 kali sshd-session[2377]: Connection reset by invalid user fakeuser 192.168.29.211 port 58886 [preauth]
+Jul 17 14:04:27 kali sshd-session[2379]: Invalid user fakeuser from 192.168.29.211 port 58888
+Jul 17 14:04:28 kali sshd-session[2379]: Failed none for invalid user fakeuser from 192.168.29.211 port 58888 ssh2
+Jul 17 14:04:28 kali sshd-session[2379]: Failed password for invalid user fakeuser from 192.168.29.211 port 58888 ssh2
+Jul 17 14:04:28 kali sshd-session[2379]: Failed password for invalid user fakeuser from 192.168.29.211 port 58888 ssh2
+Jul 17 14:04:28 kali sshd-session[2379]: Connection reset by invalid user fakeuser 192.168.29.211 port 58888 [preauth]
+Jul 17 14:04:30 kali sshd-session[2381]: Invalid user fakeuser from 192.168.29.211 port 58892
+Jul 17 14:04:30 kali sshd-session[2381]: Failed none for invalid user fakeuser from 192.168.29.211 port 58892 ssh2
+Jul 17 14:04:31 kali sshd-session[2381]: Failed password for invalid user fakeuser from 192.168.29.211 port 58892 ssh2
+Jul 17 14:04:31 kali sshd-session[2381]: Failed password for invalid user fakeuser from 192.168.29.211 port 58892 ssh2
+Jul 17 14:04:31 kali sshd-session[2381]: Connection reset by invalid user fakeuser 192.168.29.211 port 58892 [preauth]
+Jul 17 14:04:34 kali sshd-session[2383]: Invalid user fakeuser from 192.168.29.211 port 58895
+Jul 17 14:04:35 kali sshd-session[2383]: Failed none for invalid user fakeuser from 192.168.29.211 port 58895 ssh2
+Jul 17 14:04:35 kali sshd-session[2383]: Failed password for invalid user fakeuser from 192.168.29.211 port 58895 ssh2
+Jul 17 14:04:35 kali sshd-session[2383]: Failed password for invalid user fakeuser from 192.168.29.211 port 58895 ssh2
+Jul 17 14:04:35 kali sshd-session[2383]: Connection reset by invalid user fakeuser 192.168.29.211 port 58895 [preauth]
+Jul 17 14:04:37 kali sshd-session[2385]: Invalid user fakeuser from 192.168.29.211 port 58897
+Jul 17 14:04:37 kali sshd-session[2385]: Failed none for invalid user fakeuser from 192.168.29.211 port 58897 ssh2
+Jul 17 14:04:37 kali sshd-session[2385]: Failed password for invalid user fakeuser from 192.168.29.211 port 58897 ssh2
+Jul 17 14:04:37 kali sshd-session[2385]: Failed password for invalid user fakeuser from 192.168.29.211 port 58897 ssh2
+Jul 17 14:04:37 kali sshd-session[2385]: Connection reset by invalid user fakeuser 192.168.29.211 port 58897 [preauth]
+Jul 17 14:04:37 kali sshd[742]: srclimit_penalise: 192.168.29.211/32: activating ipv4 penalty of 18 seconds for penalty: failed authentication
+Jul 17 14:04:38 kali sshd[742]: drop connection #0 from [192.168.29.211]:58899 on [192.168.29.100]:22 penalty: failed authentication
+Jul 17 14:04:41 kali sshd[742]: drop connection #0 from [192.168.29.211]:58903 on [192.168.29.100]:22 penalty: failed authentication

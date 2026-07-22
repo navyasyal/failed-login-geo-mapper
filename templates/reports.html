@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+<section class="max-w-[1100px] mx-auto px-4 sm:px-6 py-10">
+
+  <div class="mb-8 fade-in">
+    <p class="font-mono text-[12px] tracking-widest text-secondary mb-1">EXPORTS</p>
+    <h1 class="font-display font-700 text-[1.9rem]">Reports</h1>
+    <p class="text-secondary text-[14px] mt-1">Download the full incident report, or individual data exports from the most recent analysis.</p>
+  </div>
+
+  {% if not analysis %}
+    <div class="panel p-12 text-center max-w-lg mx-auto mt-10">
+      <i data-lucide="file-x" class="w-10 h-10 mx-auto mb-4" style="color:var(--cyan)"></i>
+      <h2 class="font-display font-600 text-[18px] mb-2">Nothing to download yet</h2>
+      <p class="text-secondary text-[14px] mb-6">Run an analysis first to generate downloadable reports.</p>
+      <a href="{{ url_for('upload_page') }}" class="btn btn-primary text-[13.5px]"><i data-lucide="upload" class="w-4 h-4"></i> Upload Log File</a>
+    </div>
+  {% else %}
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    {% set report_cards = [
+      ("pdf", "file-text", "Full Incident Report (PDF)", "Complete security report with threat summary, top attackers, and MITRE mapping."),
+      ("failed_ips_csv", "table", "Failed Logins (CSV)", "Every failed attempt with IP, country, city, and coordinates."),
+      ("country_csv", "globe-2", "Country Summary (CSV)", "Attempt counts aggregated by country."),
+      ("suspicious_csv", "octagon-alert", "High-Risk IPs (CSV)", "IP addresses flagged as suspicious by threat scoring."),
+      ("bruteforce_csv", "swords", "Brute Force Report (CSV)", "Detected campaigns with attempt count, time window, and severity."),
+      ("mitre_csv", "crosshair", "MITRE Mapping (CSV)", "Per-IP technique, technique ID, and tactic classification."),
+      ("summary_txt", "file-text", "Attack Summary (TXT)", "Plain-text overview — total attempts, threat level, top IPs."),
+      ("dashboard_html", "layout-dashboard", "Standalone Dashboard (HTML)", "Self-contained HTML dashboard snapshot, shareable offline."),
+      ("world_map_html", "map", "World Map (HTML)", "Interactive Folium map, same file embedded on the Map page."),
+    ] %}
+    {% for key, icon, title, desc in report_cards %}
+    <div class="panel p-5 flex flex-col fade-in">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(34,211,238,0.10); border:1px solid var(--border-mid); color:var(--cyan);">
+          <i data-lucide="{{ icon }}" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <p class="font-display font-600 text-[14.5px]">{{ title }}</p>
+          {% if key in files_info %}
+            <p class="font-mono text-[11px] text-muted">{{ files_info[key].size_kb }} KB · {{ files_info[key].mtime }}</p>
+          {% else %}
+            <p class="font-mono text-[11px] text-muted">Not generated</p>
+          {% endif %}
+        </div>
+      </div>
+      <p class="text-secondary text-[13px] leading-relaxed mb-4 flex-1">{{ desc }}</p>
+      {% if key in files_info %}
+        <a href="{{ url_for('download_report', report_key=key) }}" class="btn btn-outline text-[13px] w-full">
+          <i data-lucide="download" class="w-4 h-4"></i> Download
+        </a>
+      {% else %}
+        <button class="btn btn-ghost text-[13px] w-full" disabled style="opacity:0.5; cursor:not-allowed;">Unavailable</button>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  {% endif %}
+</section>
+{% endblock %}

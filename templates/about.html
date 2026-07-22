@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<section class="max-w-[900px] mx-auto px-4 sm:px-6 py-14">
+
+  <div class="mb-10 fade-in">
+    <p class="font-mono text-[12px] tracking-widest text-secondary mb-2">PROJECT BRIEF</p>
+    <h1 class="font-display font-700 text-[2.1rem] mb-4">About Failed Login Geo-Mapper</h1>
+    <p class="text-secondary text-[15.5px] leading-relaxed">
+      Failed Login Geo-Mapper is a defensive-security tool that turns raw SSH authentication
+      logs into an actionable threat picture: who is trying to get in, where they're coming
+      from, how coordinated the attempts are, and which MITRE ATT&amp;CK techniques they map to.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-12">
+    <div class="panel p-5 fade-in">
+      <h3 class="font-display font-600 text-[15px] mb-2 flex items-center gap-2">
+        <i data-lucide="target" class="w-4 h-4" style="color:var(--cyan)"></i> Purpose
+      </h3>
+      <p class="text-secondary text-[13.5px] leading-relaxed">
+        Give a solo operator or small team the same at-a-glance visibility a full SIEM gives
+        an enterprise SOC — without the licensing cost — for SSH brute-force reconnaissance.
+      </p>
+    </div>
+    <div class="panel p-5 fade-in fade-in-2">
+      <h3 class="font-display font-600 text-[15px] mb-2 flex items-center gap-2">
+        <i data-lucide="layers" class="w-4 h-4" style="color:var(--cyan)"></i> Architecture
+      </h3>
+      <p class="text-secondary text-[13.5px] leading-relaxed">
+        A Flask web layer wraps an unmodified Python analysis engine: parsing, GeoIP,
+        scoring, brute-force detection, and MITRE mapping each live in their own module.
+      </p>
+    </div>
+    <div class="panel p-5 fade-in fade-in-3">
+      <h3 class="font-display font-600 text-[15px] mb-2 flex items-center gap-2">
+        <i data-lucide="cpu" class="w-4 h-4" style="color:var(--cyan)"></i> Technologies
+      </h3>
+      <p class="text-secondary text-[13.5px] leading-relaxed">
+        Python, Flask, Folium, Matplotlib, ReportLab, and pandas on the backend;
+        Tailwind CSS, Chart.js, and vanilla JS on the frontend.
+      </p>
+    </div>
+    <div class="panel p-5 fade-in fade-in-4">
+      <h3 class="font-display font-600 text-[15px] mb-2 flex items-center gap-2">
+        <i data-lucide="sparkles" class="w-4 h-4" style="color:var(--cyan)"></i> Features
+      </h3>
+      <p class="text-secondary text-[13.5px] leading-relaxed">
+        Live upload &amp; analysis, an interactive world map, searchable brute-force table,
+        MITRE ATT&amp;CK breakdown, and one-click PDF/CSV/HTML report exports.
+      </p>
+    </div>
+  </div>
+
+  <div class="panel p-6 fade-in">
+    <h3 class="font-display font-600 text-[15px] mb-3 flex items-center gap-2">
+      <i data-lucide="user" class="w-4 h-4" style="color:var(--cyan)"></i> Author
+    </h3>
+    <p class="text-secondary text-[13.5px] leading-relaxed">
+      Built as a portfolio project by Navya Syal to demonstrate practical
+      log analysis, threat scoring, and SOC-style dashboard design end to end.
+    </p>
+  </div>
+
+</section>
+{% endblock %}
