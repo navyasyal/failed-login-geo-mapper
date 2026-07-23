@@ -66,6 +66,10 @@ in the web layer.
 ## Screen Recording
 
 
+https://github.com/user-attachments/assets/4fe569ca-ab89-4e5d-a50c-8b6997ea29f8
+
+
+
 ---
 
 ## Tech stack
